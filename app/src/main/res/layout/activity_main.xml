@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ARAS &#x2014; S24 Ultra Detector"
+            android:textColor="#e0e0e0"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Samsung S24 Ultra | Snapdragon 8 Gen 3"
+            android:textColor="#888888"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Model selection label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT MODEL:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Row 1: YOLO models -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnModelV8"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLOv8n"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnModelV11"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO11n"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnModelV26"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO26n"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"/>
+
+        </LinearLayout>
+
+        <!-- Row 2: D-FINE models -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnModelDFineN"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="D-FINE-N"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnModelDFineS"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="D-FINE-S"
+                android:textSize="11sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"
+                android:layout_marginEnd="4dp"/>
+
+            <!-- Empty space to balance row -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"/>
+
+        </LinearLayout>
+
+        <!-- Current model indicator -->
+        <TextView
+            android:id="@+id/tvCurrentModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active model: D-FINE-S"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Pick Video button -->
+        <Button
+            android:id="@+id/btnPickVideo"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4C2;  Pick Video from Gallery"
+            android:backgroundTint="#0f3460"
+            android:textColor="#81d4fa"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Selected video name -->
+        <TextView
+            android:id="@+id/tvSelectedVideo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No video selected"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Number of runs selector -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NUMBER OF RUNS:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnRuns1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="1"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnRuns3"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="3"
+                android:textSize="12sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnRuns5"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="5"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCurrentRuns"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Runs: 3"
+            android:textColor="#4fc3f7"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Run button -->
+        <Button
+            android:id="@+id/btnRun"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Run Detection"
+            android:backgroundTint="#16213e"
+            android:textColor="#4fc3f7"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Progress -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select a model and video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Results box -->
+        <TextView
+            android:id="@+id/tvResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0f3460"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Save button -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save Results"
+            android:backgroundTint="#0f3460"
+            android:textColor="#81d4fa"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F5D1;  Reset Results"
+            android:backgroundTint="#2a0a0a"
+            android:textColor="#ff6b6b"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- ON-DEVICE VLM SECTION                       -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333355"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ON-DEVICE VLM TEST"
+            android:textColor="#e0e0e0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FastVLM | Gemma 4 E2B | Gemma 4 E4B"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- VLM model selector -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT VLM:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnVlmFastVLM"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="FastVLM"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnVlmE2B"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Gemma4 E2B"
+                android:textSize="11sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnVlmE4B"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Gemma4 E4B"
+                android:textSize="11sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvVlmCurrentModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active VLM: Gemma 4 E4B"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Model file status -->
+        <TextView
+            android:id="@+id/tvVlmModelStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Model file: not downloaded"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Download progress bar -->
+        <ProgressBar
+            android:id="@+id/vlmDownloadProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Download progress text -->
+        <TextView
+            android:id="@+id/tvVlmDownloadProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#4fc3f7"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Download button -->
+        <Button
+            android:id="@+id/btnVlmDownload"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x2B07;  Download Model"
+            android:backgroundTint="#0f3460"
+            android:textColor="#81d4fa"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Or pick manually -->
+        <Button
+            android:id="@+id/btnVlmLoadModel"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="&#x1F4C2;  Or Pick Existing File"
+            android:backgroundTint="#16213e"
+            android:textColor="#888888"
+            android:textSize="11sp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Pick video button -->
+        <Button
+            android:id="@+id/btnVlmPickVideo"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Pick Video from Gallery"
+            android:backgroundTint="#16213e"
+            android:textColor="#4fc3f7"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/tvVlmSelectedVideo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No video selected"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Run VLM button -->
+        <Button
+            android:id="@+id/btnVlmRun"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Run VLM Detection"
+            android:backgroundTint="#16213e"
+            android:textColor="#ce93d8"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- VLM Progress -->
+        <ProgressBar
+            android:id="@+id/vlmOnDeviceProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvVlmOnDeviceStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select a VLM model file and video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- VLM Results box -->
+        <TextView
+            android:id="@+id/tvVlmOnDeviceResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1a0a2e"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <!-- VLM Save button -->
+        <Button
+            android:id="@+id/btnVlmOnDeviceSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save VLM Results"
+            android:backgroundTint="#1a0a2e"
+            android:textColor="#ce93d8"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- VLM Reset button -->
+        <Button
+            android:id="@+id/btnVlmOnDeviceReset"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F5D1;  Reset VLM Results"
+            android:backgroundTint="#2a0a0a"
+            android:textColor="#ff6b6b"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>
